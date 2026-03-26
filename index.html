@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Diya S · Cloud & Creative Portfolio</title>
+  <!-- Google Fonts + Font Awesome Icons + AOS Library for scroll animations -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fefaf5;
+      font-family: 'Inter', sans-serif;
+      color: #1e1e2a;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 0 0 rgba(196, 92, 58, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(196, 92, 58, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(196, 92, 58, 0); }
+    }
+
+    @keyframes borderGlow {
+      0% { border-color: #f0e2d4; }
+      50% { border-color: #c45c3a; }
+      100% { border-color: #f0e2d4; }
+    }
+
+    @keyframes slideInStagger {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+
+    /* navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #f0e2d4;
+      margin-bottom: 2rem;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #c25b3a, #9b3b1f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      transition: all 0.3s;
+    }
+    .logo h1:hover {
+      transform: scale(1.02);
+    }
+    .logo p {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b57150;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #3b2a24;
+      transition: 0.3s;
+      position: relative;
+    }
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #c45c3a;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::before, .nav-links a.active::before {
+      width: 100%;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #c45c3a;
+    }
+
+    section {
+      margin: 5rem 0;
+      scroll-margin-top: 5rem;
+    }
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, #c45c3a, #e4c7b5);
+      border-radius: 4px;
+    }
+
+    /* Grids */
+    .grid-2cols, .grid-3cols, .grid-4cols {
+      display: grid;
+      gap: 2rem;
+    }
+    .grid-2cols { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grid-3cols { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-4cols { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    /* Cards with creative hover */
+    .service-card, .project-card, .info-card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before, .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #c45c3a, #e9c9b9);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before, .project-card:hover::before {
+      transform: scaleX(1);
+    }
+    .service-card:hover, .project-card:hover, .info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+    }
+    .service-icon, .project-icon {
+      font-size: 2.5rem;
+      color: #c45c3a;
+      margin-bottom: 1rem;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+    .service-card:hover .service-icon, .project-card:hover .project-icon {
+      transform: rotate(5deg) scale(1.1);
+    }
+    .service-card h3, .project-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .tag {
+      background: #f2e6df;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #b45633;
+      margin: 0.8rem 0;
+    }
+    .skills-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .skills-badge span {
+      background: #f0e4dc;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .skills-badge span:hover {
+      background: #e4cdc0;
+      transform: scale(1.05);
+    }
+
+    /* Hero section creative */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero-badge {
+      background: linear-gradient(135deg, #f1e3db, #fae8df);
+      width: fit-content;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #2f241f, #c25b3a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 780px) {
+      .about-grid, .grid-2cols, .grid-3cols, .grid-4cols { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .skill-item {
+      background: linear-gradient(135deg, #fff3ec, #fff);
+      border-radius: 60px;
+      padding: 0.6rem 1.3rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #f2e0d4;
+      transition: all 0.3s;
+      animation: fadeInUp 0.5s backwards;
+    }
+    .skill-item:hover {
+      transform: translateY(-3px) scale(1.02);
+      background: #fae8df;
+      border-color: #c45c3a;
+      box-shadow: 0 8px 18px rgba(196,92,58,0.15);
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+    }
+    .contact-form:hover {
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid #e7d8ce;
+      border-radius: 48px;
+      font-family: 'Inter', sans-serif;
+      transition: 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #c45c3a;
+      box-shadow: 0 0 0 4px rgba(196,92,58,0.1);
+      transform: scale(1.01);
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #c45c3a, #a14527);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      animation: glowPulse 2s infinite;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      animation: none;
+      box-shadow: 0 10px 25px rgba(196,92,58,0.3);
+    }
+    .social-mini {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .social-mini a {
+      color: #6d4c3a;
+      font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+    .social-mini a:hover {
+      color: #c45c3a;
+      transform: translateY(-4px);
+    }
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #f0e2d4;
+    }
+    .floating-shape {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: rgba(196,92,58,0.1);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+<div class="floating-shape"></div>
+<div class="container">
+  <!-- Navigation -->
+  <div class="navbar">
+    <div class="logo">
+      <h1>diya s.</h1>
+      <p>cloud computing · bca student</p>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#education" class="nav-link">Education</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-badge"><i class="fas fa-cloud-moon"></i> cloud native · creative mind</div>
+      <h1>Building cloud futures<br>with creative soul</h1>
+      <p style="font-size: 1.2rem; max-width: 600px; color: #4c3a2f;">Hi, I'm Diya S — BCA Cloud Computing student at Kristu Jayanti University. I merge cloud infrastructure with design thinking, PR, and content innovation.</p>
+      <div class="social-mini">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="section-title animate-on-scroll">About Me</h2>
+    <div class="about-grid">
+      <div class="info-card animate-on-scroll">
+        <i class="fas fa-user-astronaut service-icon"></i>
+        <h3>Who am I?</h3>
+        <p>I'm Diya S, a passionate BCA Cloud Computing student with 2+ years experience in cloud fundamentals, UI/UX concepts, and creative storytelling. I share insights on cloud architecture, tech tips, and design BTS across social platforms.</p>
+        <div class="skills-badge"><span>#Cloud Advocate</span><span>#Design Thinker</span><span>#PR Strategist</span></div>
+      </div>
+      <div class="info-card animate-on-scroll">
+        <i class="fas fa-bullhorn service-icon"></i>
+        <h3>Sharing Ideas</h3>
+        <p>Graphic Design · Cloud Computing · Content Creation · Public Relations</p>
+        <div class="skills-badge"><span>Tech Talks</span><span>Workshops</span><span>Mentorship</span></div>
+        <div class="xls-mock" style="margin-top:1rem; background:#f6ebe3; display:inline-block; padding:0.2rem 0.8rem; border-radius:20px;"><i class="fas fa-chart-line"></i> XLS Outreach Tracker</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2 class="section-title animate-on-scroll">Education</h2>
+    <div class="info-card animate-on-scroll" style="padding:2rem;">
+      <div style="display:flex; gap:1.5rem; flex-wrap:wrap; align-items:center;">
+        <i class="fas fa-university" style="font-size:3rem; color:#c45c3a;"></i>
+        <div>
+          <h3>BCA Cloud Computing</h3>
+          <p><strong>Kristu Jayanti University, Bengaluru</strong> | 2023 – 2026 · CGPA: 8.9/10</p>
+          <p>Specializations: Cloud Infrastructure, DevOps, Virtualization, Data Management. Certifications: AWS Cloud Practitioner, Google UX Design, Content Strategy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2 class="section-title animate-on-scroll">Tech & Creative Arsenal</h2>
+    <div class="skills-container">
+      <div class="skill-item"><i class="fab fa-aws"></i> AWS (EC2, S3, Lambda)</div>
+      <div class="skill-item"><i class="fab fa-microsoft"></i> Azure Basics</div>
+      <div class="skill-item"><i class="fab fa-linux"></i> Linux/Bash</div>
+      <div class="skill-item"><i class="fas fa-cloud"></i> Docker/K8s</div>
+      <div class="skill-item"><i class="fas fa-database"></i> MySQL/MongoDB</div>
+      <div class="skill-item"><i class="fab fa-python"></i> Python/Flask</div>
+      <div class="skill-item"><i class="fas fa-palette"></i> Figma/Canva</div>
+      <div class="skill-item"><i class="fas fa-chart-line"></i> Content Strategy</div>
+      <div class="skill-item"><i class="fas fa-code"></i> HTML/CSS/JS</div>
+      <div class="skill-item"><i class="fas fa-network-wired"></i> Networking</div>
+    </div>
+  </section>
+
+  <!-- SERVICES Section (new creative section) -->
+  <section id="services">
+    <h2 class="section-title animate-on-scroll">What I Offer <span style="font-size:1rem;">✨</span></h2>
+    <div class="grid-4cols">
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <h3>Cloud Architecture</h3>
+        <p>Design scalable cloud solutions, cost optimization, and serverless deployments on AWS/Azure.</p>
+        <div class="tag">AWS · Serverless</div>
+      </div>
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon"><i class="fas fa-palette"></i></div>
+        <h3>Visual Identity</h3>
+        <p>Branding, graphic design, and creative direction for digital campaigns and events.</p>
+        <div class="tag">Figma · Adobe Suite</div>
+      </div>
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Content Strategy</h3>
+        <p>Social media growth, PR campaigns, and storytelling that resonates with tech communities.</p>
+        <div class="tag">TikTok · IG · LinkedIn</div>
+      </div>
+      <div class="service-card animate-on-scroll">
+        <div class="service-icon"><i class="fas fa-code-branch"></i></div>
+        <h3>DevOps Consulting</h3>
+        <p>CI/CD pipelines, containerization (Docker), and automation workflows for modern apps.</p>
+        <div class="tag">GitHub Actions · Docker</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS Section (expanded creative projects) -->
+  <section id="projects">
+    <h2 class="section-title animate-on-scroll">Featured Projects <i class="fas fa-rocket" style="font-size:1.8rem;"></i></h2>
+    <div class="grid-3cols">
+      <div class="project-card animate-on-scroll">
+        <div class="project-icon"><i class="fas fa-cloud-moon"></i></div>
+        <h3>Nebula Serverless API</h3>
+        <div class="tag">AWS Lambda · API Gateway · DynamoDB</div>
+        <p>Built a fully serverless REST API for a student task manager with auto-scaling and 99.9% uptime.</p>
+        <div class="skills-badge"><span>#AWS</span><span>#Python</span><span>#Serverless</span></div>
+      </div>
+      <div class="project-card animate-on-scroll">
+        <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+        <h3>Cloud Cost Dash</h3>
+        <div class="tag">FinOps · Cloud Analytics</div>
+        <p>Interactive dashboard visualizing EC2 usage patterns, saving 28% simulated cloud spend.</p>
+        <div class="skills-badge"><span>#Boto3</span><span>#Plotly</span><span>#Python</span></div>
+      </div>
+      <div class="project-card animate-on-scroll">
+        <div class="project-icon"><i class="fas fa-video"></i></div>
+        <h3>"Cloud Bytes" Series</h3>
+        <div class="tag">Content Creation · PR</div>
+        <p>Viral TikTok/IG series explaining cloud concepts in 60s — 10K+ views, boosted engagement by 150%.</p>
+        <div class="skills-badge"><span>#VideoEdit</span><span>#Scripting</span><span>#Analytics</span></div>
+      </div>
+      <div class="project-card animate-on-scroll">
+        <div class="project-icon"><i class="fas fa-database"></i></div>
+        <h3>RDS Migration Wizard</h3>
+        <div class="tag">MySQL → AWS RDS</div>
+        <p>Zero-downtime migration of on-prem database to RDS with automated backups and multi-AZ.</p>
+        <div class="skills-badge"><span>#RDS</span><span>#Migration</span><span>#HighAvailability</span></div>
+      </div>
+      <div class="project-card animate-on-scroll">
+        <div class="project-icon"><i class="fas fa-palette"></i></div>
+        <h3>Youth Camp Summit 2025</h3>
+        <div class="tag">Visual Identity · Branding</div>
+        <p>Full event branding package + cloud asset management system for 500+ attendees.</p>
+        <div class="skills-badge"><span>#Canva</span><span>#Figma</span><span>#S3</span></div>
+      </div>
+      <div class="project-card animate-on-scroll">
+        <div class="project-icon"><i class="fas fa-code-branch"></i></div>
+        <h3>CI/CD Pipeline for MERN</h3>
+        <div class="tag">GitHub Actions · Docker · EC2</div>
+        <p>Automated deployment pipeline with testing and zero-downtime updates for a full-stack app.</p>
+        <div class="skills-badge"><span>#DevOps</span><span>#Docker</span><span>#Node.js</span></div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <span class="tag" style="background:#e9dbd2; font-size:0.8rem;"><i class="fas fa-chart-simple"></i> 10+ projects delivered · XLS performance metrics available</span>
+    </div>
+  </section>
+
+  <!-- Contact Form with mailto -->
+  <section id="contact">
+    <h2 class="section-title animate-on-scroll">Let's Collaborate</h2>
+    <div class="contact-form animate-on-scroll">
+      <form id="mailForm">
+        <div class="form-group"><input type="text" id="name" placeholder="Your name *" required></div>
+        <div class="form-group"><input type="email" id="email" placeholder="Email address *" required></div>
+        <div class="form-group"><input type="text" id="subject" placeholder="Subject (Cloud/Design/Collab)" required></div>
+        <div class="form-group"><textarea rows="4" id="message" placeholder="Tell me about your project or idea..." required></textarea></div>
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send via Email</button>
+        <p style="font-size:0.7rem; margin-top:1rem; color:#b57150;"><i class="fas fa-envelope"></i> Opens your default mail client — direct to diya.s@kristujayanti.edu.in</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Diya S — BCA Cloud Computing | Kristu Jayanti University | Crafted with ☁️ & creative flow</p>
+    <div style="margin-top:0.6rem; font-size:0.7rem;">✦ Animations • Cloud-Native Mindset • Design-Led Innovation ✦</div>
+  </footer>
+</div>
+
+<script>
+  // Intersection Observer for scroll animations
+  const animatedElements = document.querySelectorAll('.animate-on-scroll');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('skill-item')) {
+          entry.target.style.animation = 'fadeInUp 0.5s forwards';
+        }
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+  animatedElements.forEach(el => {
+    el.classList.add('animate-on-scroll');
+    observer.observe(el);
+  });
+  // Also add visible class to skill items separately
+  document.querySelectorAll('.skill-item').forEach(el => {
+    observer.observe(el);
+  });
+  // initial style for visible elements
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+      el.classList.add('visible');
+    }
+  });
+
+  // Nav active + smooth scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+  function updateActive() {
+    let current = '';
+    const scrollPos = window.scrollY + 150;
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      if (scrollPos >= top && scrollPos < bottom) current = section.id;
+    });
+    if (!current && window.scrollY < 100) current = 'home';
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', updateActive);
+  window.addEventListener('load', updateActive);
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = link.getAttribute('href').substring(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      history.pushState(null, null, `#${id}`);
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // Mailto handler
+  const form = document.getElementById('mailForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!name || !email || !subject || !message) return alert('Please fill all fields');
+    const mailSubject = `Portfolio: ${subject} from ${name}`;
+    const body = `Name: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}%0A%0A-- Sent from Diya S Portfolio`;
+    window.location.href = `mailto:diya.s@kristujayanti.edu.in?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
+    alert('Opening your email client... Thank you!');
+    setTimeout(() => { if(confirm('Clear form?')) form.reset(); }, 300);
+  });
+</script>
+</body>
+</html>
